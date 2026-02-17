@@ -1,0 +1,142 @@
+{
+  "title": "Nuxt {lifecycle}",
+  "lifecycle": "Lifecycle",
+  "subtitle": "Watch hooks fire in real-time. Server hooks run first, then client hooks execute during hydration.",
+  "badgeSubtitle": "SSR enabled",
+  "navIndicator": {
+    "clientTitle": "Client-side navigation (no server)",
+    "serverTitle": "Full server render (SSR)",
+    "serverDesc": "This page was server-rendered: <script setup> ran on the server first, onServerPrefetch executed, HTML was pre-rendered, then sent to the browser and hydrated. The hook timeline shows hooks on both server and client firing.",
+    "serverDescStrong": "server-rendered",
+    "serverDescHooks": "both server AND client hooks",
+    "clientDesc": "You navigated here from another page — server-rendered. onServerPrefetch was completely skipped, no HTML was pre-rendered on the server. Everything happened in the browser.",
+    "clientDescStrong": "only client hooks ran",
+    "serverPath": "Server render path",
+    "clientPath": "Client nav path",
+    "setupServer": "setup() (server)",
+    "onServerPrefetch": "onServerPrefetch",
+    "htmlPrerendered": "HTML pre-rendered",
+    "onBeforeMount": "onBeforeMount",
+    "onMountedHydration": "onMounted (hydration)",
+    "setupClient": "setup() (client)",
+    "onMounted": "onMounted",
+    "tryIt": "Try it:",
+    "hardRefresh": "Hard-refresh this page",
+    "toSeeServer": "to see the server-rendered path, or navigate from",
+    "home": "Home",
+    "toSeeClient": "to see client-side navigation."
+  },
+  "hookTimeline": "Hook Timeline",
+  "triggerUpdate": "Trigger Reactive Update (counter: {count})",
+  "howItWorksTitle": "How It Works",
+  "howItWorksServerPhase": "1. Server Phase",
+  "howItWorksServerPhaseDesc": "When using SSR, Nuxt runs your component on the server first. <script setup> executes, useAsyncData fetches data, and the HTML is generated. Hooks like onServerPrefetch only run here.",
+  "howItWorksHydrationPhase": "2. Hydration Phase",
+  "howItWorksHydrationPhaseDesc": "The server HTML is sent to the browser. Vue then \"hydrates\" — it attaches event listeners and makes the page interactive without re-rendering. onMounted fires once hydration completes.",
+  "howItWorksClientNav": "3. Client Navigation",
+  "howItWorksClientNavDesc": "Subsequent page navigations happen entirely on the client — no full page reload. <script setup> runs again on the client, and server-only hooks are skipped.",
+  "keyConcepts": "Key Concepts — import.meta.server / import.meta.client",
+  "keyConceptServer": "Compile-time constant. true on server, false on client. Vite tree-shakes unused branches.",
+  "keyConceptClient": "The inverse. true in browser, false on server.",
+  "keyConceptAsyncData": "Fetches data on the server, serializes it into the payload, and transfers it to the client — no double fetch.",
+  "keyConceptFetch": "Shorthand for useAsyncData + $fetch. Same deduplication, less boilerplate.",
+  "renderingFlow": {
+    "title": "Request Journey per Mode",
+    "intro": "Select a mode to see what happens when a user lands on your page.",
+    "build": "Build",
+    "request": "Request",
+    "server": "Server",
+    "client": "Client",
+    "skip": "Skip",
+    "loop": "Loop",
+    "ssr": {
+      "build": "Nothing special",
+      "request": "Browser requests the page",
+      "server": "Nuxt renders HTML + fetches data",
+      "client": "Browser hydrates interactive UI",
+      "pros": "Perfect SEO, always fresh data, content visible immediately",
+      "cons": "Server load on every request, slower TTFB than static",
+      "timing": {
+        "build": "",
+        "request": "~0ms",
+        "server": "~50-200ms",
+        "client": "~20-50ms"
+      }
+    },
+    "ssg": {
+      "build": "Nuxt generates HTML + fetches data",
+      "request": "CDN serves the static HTML file",
+      "server": "No server involved",
+      "client": "Browser hydrates interactive UI",
+      "pros": "Ultra-fast (CDN), zero server load, perfect SEO",
+      "cons": "Data frozen until next build, no dynamic content",
+      "timing": {
+        "build": "at deploy",
+        "request": "~5-20ms",
+        "server": "",
+        "client": "~20-50ms"
+      }
+    },
+    "isr": {
+      "build": "Nuxt generates initial HTML",
+      "request": "Cache serves HTML (may be stale)",
+      "server": "No server (except background revalidation)",
+      "client": "Browser hydrates interactive UI",
+      "pros": "Fast like SSG, periodically updated data, good SEO",
+      "cons": "Visitor may see stale content, cache complexity",
+      "loop": "Every 60s, server re-generates the page in background",
+      "timing": {
+        "build": "at deploy",
+        "request": "~5-20ms",
+        "server": "background",
+        "client": "~20-50ms"
+      }
+    },
+    "swr": {
+      "build": "First visitor triggers initial render",
+      "request": "Cache serves instantly (even if stale)",
+      "server": "Re-renders in background if stale",
+      "client": "Browser hydrates interactive UI",
+      "pros": "Always instant, never waits, transparent updates",
+      "cons": "Current visitor sees stale, next one sees fresh",
+      "loop": "On each stale request, background refresh for next visitor",
+      "timing": {
+        "build": "1st visit",
+        "request": "~5ms",
+        "server": "background",
+        "client": "~20-50ms"
+      }
+    },
+    "spa": {
+      "build": "Nuxt generates an empty HTML shell",
+      "request": "Server sends empty HTML + JS bundle",
+      "server": "No server rendering",
+      "client": "Browser executes JS, renders UI, fetches data",
+      "pros": "Zero server load, perfect for apps behind auth",
+      "cons": "No SEO, blank screen on load, slow TTFB",
+      "timing": {
+        "build": "at deploy",
+        "request": "~5-20ms",
+        "server": "",
+        "client": "~100-500ms"
+      }
+    }
+  },
+  "fetchedData": "Fetched Data (useAsyncData)",
+  "fetchedDataDesc": "This data was fetched during setup — on the server for the first load, transferred to client via payload.",
+  "quizTitle": "Test Your Knowledge",
+  "quizQuestion": "When navigating client-side (clicking a NuxtLink), which hook does NOT fire?",
+  "quizOptions": ["setup()", "onServerPrefetch", "onMounted", "onBeforeMount"],
+  "quizExplanation": "onServerPrefetch only runs on the server. During client-side navigation, it is completely skipped since there's no server involved.",
+  "renderInfoTitle": "Lifecycle Page (SSR)",
+  "hooks": {
+    "setup": { "env": "both", "description": "Composition API entry — runs on server and client" },
+    "onServerPrefetch": { "env": "server", "description": "Async server-only work before render" },
+    "onBeforeMount": { "env": "client", "description": "Before DOM is mounted (client only)" },
+    "onMounted": { "env": "client", "description": "DOM is ready, hydration complete" },
+    "onBeforeUpdate": { "env": "client", "description": "Before reactive state triggers re-render" },
+    "onUpdated": { "env": "client", "description": "After DOM has been updated" },
+    "onBeforeUnmount": { "env": "client", "description": "Component is about to be destroyed" },
+    "onUnmounted": { "env": "client", "description": "Component fully removed from DOM" }
+  }
+}

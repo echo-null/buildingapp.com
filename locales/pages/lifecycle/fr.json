@@ -1,0 +1,142 @@
+{
+  "title": "Nuxt {lifecycle}",
+  "lifecycle": "Cycle de Vie",
+  "subtitle": "Observez les hooks s'exécuter en temps réel. Les hooks serveur s'exécutent en premier, puis les hooks client lors de l'hydratation.",
+  "badgeSubtitle": "SSR activé",
+  "navIndicator": {
+    "clientTitle": "Navigation client (pas de serveur)",
+    "serverTitle": "Rendu serveur complet (SSR)",
+    "serverDesc": "Cette page a été rendue côté serveur : <script setup> s'est exécuté sur le serveur en premier, onServerPrefetch s'est exécuté, le HTML a été pré-rendu, puis envoyé au navigateur et hydraté. La timeline des hooks montre hooks côté serveur et client qui s'exécutent.",
+    "serverDescStrong": "rendue côté serveur",
+    "serverDescHooks": "les hooks serveur ET client",
+    "clientDesc": "Vous avez navigué ici depuis une autre page — rendue côté serveur. onServerPrefetch a été complètement ignoré, aucun HTML n'a été pré-rendu sur le serveur. Tout s'est passé dans le navigateur.",
+    "clientDescStrong": "seuls les hooks client se sont exécutés",
+    "serverPath": "Chemin rendu serveur",
+    "clientPath": "Chemin navigation client",
+    "setupServer": "setup() (serveur)",
+    "onServerPrefetch": "onServerPrefetch",
+    "htmlPrerendered": "HTML pré-rendu",
+    "onBeforeMount": "onBeforeMount",
+    "onMountedHydration": "onMounted (hydratation)",
+    "setupClient": "setup() (client)",
+    "onMounted": "onMounted",
+    "tryIt": "Essayez :",
+    "hardRefresh": "Rechargez cette page en dur",
+    "toSeeServer": "pour voir le chemin rendu serveur, ou naviguez depuis",
+    "home": "Accueil",
+    "toSeeClient": "pour voir la navigation client."
+  },
+  "hookTimeline": "Timeline des Hooks",
+  "triggerUpdate": "Déclencher une Mise à Jour Réactive (compteur : {count})",
+  "howItWorksTitle": "Comment Ça Fonctionne",
+  "howItWorksServerPhase": "1. Phase Serveur",
+  "howItWorksServerPhaseDesc": "Avec le SSR, Nuxt exécute votre composant sur le serveur en premier. <script setup> s'exécute, useAsyncData récupère les données, et le HTML est généré. Des hooks comme onServerPrefetch ne s'exécutent qu'ici.",
+  "howItWorksHydrationPhase": "2. Phase d'Hydratation",
+  "howItWorksHydrationPhaseDesc": "Le HTML serveur est envoyé au navigateur. Vue \"hydrate\" ensuite — il attache les écouteurs d'événements et rend la page interactive sans re-rendu. onMounted se déclenche une fois l'hydratation terminée.",
+  "howItWorksClientNav": "3. Navigation Client",
+  "howItWorksClientNavDesc": "Les navigations suivantes se font entièrement côté client — pas de rechargement complet. <script setup> s'exécute à nouveau côté client, et les hooks serveur-only sont ignorés.",
+  "keyConcepts": "Concepts Clés — import.meta.server / import.meta.client",
+  "keyConceptServer": "Constante de compilation. true sur le serveur, false sur le client. Vite élague les branches inutilisées.",
+  "keyConceptClient": "L'inverse. true dans le navigateur, false sur le serveur.",
+  "keyConceptAsyncData": "Récupère les données sur le serveur, les sérialise dans le payload, et les transfère au client — pas de double requête.",
+  "keyConceptFetch": "Raccourci pour useAsyncData + $fetch. Même déduplication, moins de boilerplate.",
+  "renderingFlow": {
+    "title": "Parcours d'une Requête par Mode",
+    "intro": "Sélectionnez un mode pour voir ce qui se passe quand un utilisateur arrive sur votre page.",
+    "build": "Build",
+    "request": "Requête",
+    "server": "Serveur",
+    "client": "Client",
+    "skip": "Skip",
+    "loop": "Boucle",
+    "ssr": {
+      "build": "Rien de spécial",
+      "request": "Le navigateur demande la page",
+      "server": "Nuxt rend le HTML + fetch les données",
+      "client": "Le navigateur hydrate l'UI interactive",
+      "pros": "SEO parfait, données toujours fraîches, contenu visible immédiatement",
+      "cons": "Charge serveur à chaque requête, TTFB plus lent qu'un fichier statique",
+      "timing": {
+        "build": "",
+        "request": "~0ms",
+        "server": "~50-200ms",
+        "client": "~20-50ms"
+      }
+    },
+    "ssg": {
+      "build": "Nuxt génère le HTML + fetch les données",
+      "request": "Le CDN sert le fichier HTML statique",
+      "server": "Aucun serveur impliqué",
+      "client": "Le navigateur hydrate l'UI interactive",
+      "pros": "Ultra-rapide (CDN), aucune charge serveur, SEO parfait",
+      "cons": "Données figées jusqu'au prochain build, pas de contenu dynamique",
+      "timing": {
+        "build": "au deploy",
+        "request": "~5-20ms",
+        "server": "",
+        "client": "~20-50ms"
+      }
+    },
+    "isr": {
+      "build": "Nuxt génère le HTML initial",
+      "request": "Le cache sert le HTML (peut être périmé)",
+      "server": "Aucun serveur (sauf revalidation en fond)",
+      "client": "Le navigateur hydrate l'UI interactive",
+      "pros": "Rapide comme SSG, données mises à jour périodiquement, SEO OK",
+      "cons": "Visiteur peut voir du contenu périmé, complexité de cache",
+      "loop": "Toutes les 60s, le serveur re-génère la page en arrière-plan",
+      "timing": {
+        "build": "au deploy",
+        "request": "~5-20ms",
+        "server": "en fond",
+        "client": "~20-50ms"
+      }
+    },
+    "swr": {
+      "build": "Premier visiteur déclenche le rendu initial",
+      "request": "Le cache sert instantanément (même si périmé)",
+      "server": "Re-rendu en arrière-plan si périmé",
+      "client": "Le navigateur hydrate l'UI interactive",
+      "pros": "Toujours instantané, jamais d'attente, mise à jour transparente",
+      "cons": "Le visiteur actuel voit du stale, le suivant voit le frais",
+      "loop": "À chaque requête sur du stale, refresh en fond pour le prochain",
+      "timing": {
+        "build": "1er visit",
+        "request": "~5ms",
+        "server": "en fond",
+        "client": "~20-50ms"
+      }
+    },
+    "spa": {
+      "build": "Nuxt génère une coquille HTML vide",
+      "request": "Le serveur envoie le HTML vide + le bundle JS",
+      "server": "Aucun rendu serveur",
+      "client": "Le navigateur exécute le JS, rend l'UI, fetch les données",
+      "pros": "Zéro charge serveur, parfait pour les apps derrière auth",
+      "cons": "Pas de SEO, écran blanc au chargement, TTFB lent",
+      "timing": {
+        "build": "au deploy",
+        "request": "~5-20ms",
+        "server": "",
+        "client": "~100-500ms"
+      }
+    }
+  },
+  "fetchedData": "Données Récupérées (useAsyncData)",
+  "fetchedDataDesc": "Ces données ont été récupérées pendant le setup — sur le serveur pour le premier chargement, transférées au client via le payload.",
+  "quizTitle": "Testez Vos Connaissances",
+  "quizQuestion": "Lors d'une navigation client (clic sur un NuxtLink), quel hook ne se déclenche PAS ?",
+  "quizOptions": ["setup()", "onServerPrefetch", "onMounted", "onBeforeMount"],
+  "quizExplanation": "onServerPrefetch ne s'exécute que sur le serveur. Lors d'une navigation client, il est complètement ignoré puisqu'il n'y a pas de serveur impliqué.",
+  "renderInfoTitle": "Page Cycle de Vie (SSR)",
+  "hooks": {
+    "setup": { "env": "les deux", "description": "Point d'entrée Composition API — s'exécute sur serveur et client" },
+    "onServerPrefetch": { "env": "serveur", "description": "Travail asynchrone serveur-only avant le rendu" },
+    "onBeforeMount": { "env": "client", "description": "Avant le montage du DOM (client uniquement)" },
+    "onMounted": { "env": "client", "description": "DOM prêt, hydratation terminée" },
+    "onBeforeUpdate": { "env": "client", "description": "Avant le re-rendu déclenché par l'état réactif" },
+    "onUpdated": { "env": "client", "description": "Après la mise à jour du DOM" },
+    "onBeforeUnmount": { "env": "client", "description": "Le composant est sur le point d'être détruit" },
+    "onUnmounted": { "env": "client", "description": "Composant entièrement retiré du DOM" }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "title": "Nuxt {rendering} Explorer",
+  "rendering": "Rendu",
+  "subtitle": "Guide interactif des modes de rendu et du cycle de vie Nuxt",
+  "sections": {
+    "lifecycle": "Cycle de Vie",
+    "rendering": "Modes de Rendu"
+  },
+  "modes": {
+    "lifecycle": {
+      "title": "Cycle de vie",
+      "description": "Explorez les hooks du cycle de vie des composants Nuxt — exécution serveur vs client, hydratation et ordre des hooks.",
+      "tag": "SSR Activé"
+    },
+    "ssr": {
+      "title": "SSR",
+      "description": "Server-Side Rendering — Le HTML est généré à chaque requête. Données fraîches à chaque chargement.",
+      "tag": "Par Requête"
+    },
+    "ssg": {
+      "title": "SSG",
+      "description": "Static Site Generation — Le HTML est pré-construit au build. Livraison ultra-rapide, aucun serveur nécessaire.",
+      "tag": "Au Build"
+    },
+    "spa": {
+      "title": "SPA",
+      "description": "Single Page Application — Aucun rendu serveur, tout s'exécute dans le navigateur via JavaScript.",
+      "tag": "Client Uniquement"
+    },
+    "isr": {
+      "title": "ISR",
+      "description": "Incremental Static Regeneration — Mis en cache comme SSG mais re-validé en arrière-plan périodiquement.",
+      "tag": "Cache + Revalidation"
+    },
+    "swr": {
+      "title": "SWR",
+      "description": "Stale-While-Revalidate — Sert le contenu en cache immédiatement pendant que les données fraîches sont récupérées en arrière-plan.",
+      "tag": "Périmé + Frais"
+    },
+    "hybrid": {
+      "title": "Hybride",
+      "description": "Mélangez les stratégies de rendu par route. Voyez comment Nuxt combine tous les modes dans une seule application.",
+      "tag": "Modes Mixtes"
+    }
+  },
+  "modesOverview": {
+    "title": "Modes de Rendu en un Coup d'Œil",
+    "ssrDefault": "SSR est le mode par défaut",
+    "ssrDefaultDesc": "dans Nuxt — aucune configuration nécessaire. Les autres modes sont optionnels via routeRules.",
+    "buildTime": "Au build",
+    "cachedRevalidated": "Cache + revalidation",
+    "staleFresh": "Périmé + frais",
+    "perRequest": "Par requête",
+    "clientOnly": "Client uniquement",
+    "ssrDefaultNote": "* SSR est le mode de rendu par défaut de Nuxt"
+  },
+  "comparison": {
+    "feature": "Caractéristique",
+    "htmlGenerated": "HTML généré",
+    "seo": "Support SEO",
+    "freshness": "Fraîcheur des données",
+    "ttfb": "TTFB",
+    "serverLoad": "Charge serveur",
+    "config": "Config",
+    "bestFor": "Idéal pour",
+    "yes": "Oui",
+    "no": "Non",
+    "ssr": {
+      "htmlGenerated": "Par requête",
+      "freshness": "Toujours frais",
+      "ttfb": "Moyen",
+      "serverLoad": "Élevée",
+      "config": "par défaut",
+      "bestFor": "SEO, contenu dynamique"
+    },
+    "ssg": {
+      "htmlGenerated": "Au build",
+      "freshness": "Périmé jusqu'au rebuild",
+      "ttfb": "Le plus rapide",
+      "serverLoad": "Aucune",
+      "config": "prerender: true",
+      "bestFor": "Pages marketing, docs"
+    },
+    "isr": {
+      "htmlGenerated": "Cache + revalidation",
+      "freshness": "Périodique",
+      "ttfb": "Rapide",
+      "serverLoad": "Faible",
+      "config": "isr: 60",
+      "bestFor": "Blog, pages produit"
+    },
+    "swr": {
+      "htmlGenerated": "Périmé + rafraîchissement",
+      "freshness": "Périmé puis frais",
+      "ttfb": "Rapide",
+      "serverLoad": "Faible",
+      "config": "swr: 60",
+      "bestFor": "Tableaux de bord, flux"
+    },
+    "spa": {
+      "htmlGenerated": "Client uniquement",
+      "freshness": "Par utilisateur",
+      "ttfb": "Lent",
+      "serverLoad": "Aucune",
+      "config": "ssr: false",
+      "bestFor": "Admin, apps derrière auth"
+    }
+  },
+  "whoDoesTheWork": {
+    "title": "Qui Fait le Boulot ?",
+    "intro": "Deux jobs à comprendre : rendre l'écran (HTML/UI) et récupérer la donnée.",
+    "uiJob": "Rend l'UI",
+    "dataJob": "Récupère la donnée",
+    "ssr": {
+      "ui": "Le serveur génère le HTML à chaque requête",
+      "data": "Le serveur fetch les APIs, le navigateur prend la main ensuite"
+    },
+    "ssg": {
+      "ui": "Le serveur génère le HTML au build",
+      "data": "Données figées au build, le navigateur hydrate ensuite"
+    },
+    "isr": {
+      "ui": "Comme SSG, mais le serveur refait certaines pages parfois",
+      "data": "Données mises à jour en arrière-plan à la revalidation"
+    },
+    "swr": {
+      "ui": "Le cache (ou edge) sert la vieille version immédiatement",
+      "data": "Mise à jour en arrière-plan, le prochain visiteur voit le frais"
+    },
+    "spa": {
+      "ui": "Le navigateur rend tout via JavaScript",
+      "data": "Le serveur sert le bundle JS + les APIs, le navigateur fait le reste"
+    }
+  },
+  "whenHtmlBuilt": {
+    "title": "Quand l'HTML Est Fabriqué ?",
+    "buildTime": "Build",
+    "requestTime": "Requête",
+    "afterRequest": "Après",
+    "ssg": {
+      "build": "HTML généré",
+      "request": "Servi tel quel",
+      "after": ""
+    },
+    "isr": {
+      "build": "HTML généré",
+      "request": "Servi depuis le cache",
+      "after": "Re-généré parfois"
+    },
+    "ssr": {
+      "build": "",
+      "request": "HTML fabriqué ici",
+      "after": ""
+    },
+    "spa": {
+      "build": "Coquille vide",
+      "request": "JS chargé",
+      "after": "UI fabriquée par le navigateur"
+    },
+    "swr": {
+      "build": "HTML/data en cache",
+      "request": "Servi (stale)",
+      "after": "Rafraîchi en fond"
+    }
+  },
+  "chart2d": {
+    "title": "Où se situe chaque mode ?",
+    "intro": "Deux dimensions essentielles : quand le HTML est fabriqué et à quel point les données sont fraîches.",
+    "xAxis": "Moment de génération",
+    "yAxis": "Fraîcheur",
+    "xBuild": "Build",
+    "xRequest": "Requête",
+    "xAfter": "Après",
+    "yFrozen": "Figé",
+    "yFresh": "Frais",
+    "ssg": "HTML fabriqué au build. Données figées jusqu'au prochain déploiement.",
+    "isr": "Construit une fois, puis re-généré périodiquement en arrière-plan.",
+    "swr": "Sert la version en cache instantanément. Se rafraîchit en arrière-plan.",
+    "ssr": "HTML frais à chaque requête. Toujours à jour mais coûte du temps serveur.",
+    "spa": "Pas de HTML serveur. Le navigateur récupère et rend tout via JavaScript.",
+    "selectMode": "Cliquez un point pour en savoir plus"
+  },
+  "callout": "Chaque mode est un compromis. Il n'y a pas de solution universelle.",
+  "radar": {
+    "title": "Radar des Modes de Rendu",
+    "intro": "Comparez visuellement les forces et faiblesses de chaque mode. Cliquez un mode pour l'isoler, ou combinez-en plusieurs.",
+    "seo": "SEO",
+    "ttfb": "Vitesse",
+    "freshness": "Fraîcheur",
+    "scalability": "Scalabilité",
+    "simplicity": "Simplicité",
+    "score": "Score",
+    "allModes": "Tous",
+    "selectToCompare": "Sélectionnez un ou plusieurs modes pour comparer"
+  },
+  "ssrErrors": {
+    "title": "Top 5 des Erreurs SSR Courantes",
+    "subtitle": "Les erreurs que tout développeur Nuxt rencontre au moins une fois. Dépliez chacune pour découvrir la cause et le correctif.",
+    "error1Title": "1. Erreur de Sérialisation — \"cannot stringify arbitrary non-POJOs\"",
+    "error1Cause": "Retourner des instances de classe (ex. documents Mongoose, objets Date) depuis useAsyncData ou useState. Nuxt doit sérialiser les données en JSON pour les transférer du serveur au client.",
+    "error1Fix": "Retournez des objets simples (.toJSON(), .lean() pour Mongoose) ou enregistrez des réducteurs/reviveurs de payload personnalisés dans un plugin Nuxt.",
+    "error2Title": "2. Mismatch d'Hydratation — \"hydration text mismatch\"",
+    "error2Cause": "Des données dynamiques comme new Date() ou Math.random() produisent des valeurs différentes sur le serveur et le client, donc le HTML rendu ne correspond pas.",
+    "error2Fix": "Utilisez <NuxtTime> (Nuxt 3.17+) pour les dates, ou enveloppez le contenu non-déterministe dans <ClientOnly>.",
+    "error3Title": "3. Effets de Bord dans le Mauvais Hook",
+    "error3Cause": "Appeler setInterval, setTimeout, ou addEventListener à la racine de <script setup> — ce code s'exécute aussi sur le serveur, où les timers fuient et les APIs DOM n'existent pas.",
+    "error3Fix": "Déplacez les effets de bord dans onMounted, qui ne s'exécute que côté client après l'hydratation.",
+    "error4Title": "4. APIs Navigateur sur le Serveur",
+    "error4Cause": "Accéder à window, navigator, localStorage, ou document en dehors d'une garde client-only. Ceux-ci n'existent pas dans l'environnement serveur Node.js.",
+    "error4Fix": "Enveloppez dans onMounted, gardez avec import.meta.client, ou utilisez <ClientOnly>.",
+    "error5Title": "5. Mauvaise Configuration du Proxy API",
+    "error5Cause": "Se reposer sur le server.proxy de Vite pour les appels API. Cela ne fonctionne que pour les requêtes client en dev — les requêtes SSR du serveur Nitro contournent complètement Vite.",
+    "error5Fix": "Utilisez les route rules Nitro ou créez une route API serveur dédiée avec proxyRequest de h3."
+  },
+  "rules": {
+    "title": "3 Règles d'Or",
+    "rule1Title": "Utilisez des composables compatibles SSR",
+    "rule1Desc": "Utilisez toujours useAsyncData / useFetch pour la récupération de données. Ils assurent la cohérence entre serveur et client, et évitent les doubles requêtes.",
+    "rule2Title": "Effets de bord dans onMounted uniquement",
+    "rule2Desc": "Ne lancez jamais de timers, event listeners ou APIs navigateur à la racine de <script setup>. Ils s'exécuteront aussi sur le serveur. Utilisez onMounted pour le code client-only.",
+    "rule3Title": "Vérifiez le SSR via Afficher la Source",
+    "rule3Desc": "Vérifiez window.__NUXT__ dans la console, cherchez data-ssr=\"true\", et utilisez View Page Source (pas les DevTools) pour confirmer que le contenu est réellement rendu côté serveur."
+  },
+  "howItWorksP1": "Nuxt est un framework hybride — il peut rendre les pages avec différentes stratégies selon la route. Cela vous permet de choisir la meilleure approche pour chaque page : rendu serveur pour le contenu critique SEO, statique pour les pages marketing, ou client-only pour les tableaux de bord.",
+  "howItWorksP2": "Chaque page de cette démo utilise un mode de rendu différent configuré via routeRules dans nuxt.config.ts. Naviguez vers chaque page pour le voir en action avec des horodatages en temps réel et des données serveur.",
+  "renderInfoTitle": "Cette Page (Pré-rendue / SSG)",
+  "cause": "Cause :",
+  "fix": "Correctif :",
+  "viewSource": "Afficher la Source"
+}

@@ -1,0 +1,27 @@
+{
+  "siteTitle": "Nuxt Cycle Demo",
+  "nav": {
+    "home": "Accueil",
+    "lifecycle": "Cycle de vie",
+    "ssr": "SSR",
+    "ssg": "SSG",
+    "spa": "SPA",
+    "isr": "ISR",
+    "swr": "SWR",
+    "hybrid": "Hybride"
+  },
+  "footer": "",
+  "renderInfo": {
+    "renderedOn": "Rendu sur :",
+    "currentTime": "Heure actuelle :",
+    "serverTime": "Heure serveur :",
+    "server": "Serveur",
+    "client": "Client"
+  },
+  "quiz": {
+    "correct": "Correct !",
+    "incorrect": "Pas tout à fait.",
+    "tryAgain": "Réessayer"
+  },
+  "prosCons": "Avantages & Inconvénients"
+}

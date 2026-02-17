@@ -1,0 +1,27 @@
+{
+  "siteTitle": "Nuxt Cycle Demo",
+  "nav": {
+    "home": "Home",
+    "lifecycle": "Lifecycle",
+    "ssr": "SSR",
+    "ssg": "SSG",
+    "spa": "SPA",
+    "isr": "ISR",
+    "swr": "SWR",
+    "hybrid": "Hybrid"
+  },
+  "footer": "",
+  "renderInfo": {
+    "renderedOn": "Rendered on:",
+    "currentTime": "Current time:",
+    "serverTime": "Server time:",
+    "server": "Server",
+    "client": "Client"
+  },
+  "quiz": {
+    "correct": "Correct!",
+    "incorrect": "Not quite.",
+    "tryAgain": "Try Again"
+  },
+  "prosCons": "Pros & Cons"
+}

@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Silkscreen", monospace;
+  --font-body: "Source Serif 4", "Georgia", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-paper: #f8f7f4;
+  --color-paper-warm: #f0efe9;
+  --color-ink: #1a1a1a;
+  --color-ink-light: #3d3d3d;
+  --color-ink-muted: #777;
+  --color-ink-faint: #c0c0c0;
+  --color-blueprint: #4a6fa5;
+  --color-blueprint-light: #a8c0db;
+  --color-blueprint-faint: #e8eff7;
+  --color-blueprint-bg: rgba(74, 111, 165, 0.07);
+  --color-red: #c0392b;
+  --color-green: #27ae60;
+
+  /* Mode-specific accent colors */
+  --color-mode-ssr: #2d7d5f;
+  --color-mode-ssr-bg: rgba(45, 125, 95, 0.07);
+  --color-mode-ssr-light: rgba(45, 125, 95, 0.30);
+
+  --color-mode-ssg: #4a5899;
+  --color-mode-ssg-bg: rgba(74, 88, 153, 0.07);
+  --color-mode-ssg-light: rgba(74, 88, 153, 0.30);
+
+  --color-mode-spa: #b8860b;
+  --color-mode-spa-bg: rgba(184, 134, 11, 0.07);
+  --color-mode-spa-light: rgba(184, 134, 11, 0.30);
+
+  --color-mode-isr: #a85064;
+  --color-mode-isr-bg: rgba(168, 80, 100, 0.07);
+  --color-mode-isr-light: rgba(168, 80, 100, 0.30);
+
+  --color-mode-swr: #2a8a8a;
+  --color-mode-swr-bg: rgba(42, 138, 138, 0.07);
+  --color-mode-swr-light: rgba(42, 138, 138, 0.30);
+
+  --color-mode-hybrid: #c06030;
+  --color-mode-hybrid-bg: rgba(192, 96, 48, 0.07);
+  --color-mode-hybrid-light: rgba(192, 96, 48, 0.30);
+
+  --color-mode-lifecycle: #7c5cbf;
+  --color-mode-lifecycle-bg: rgba(124, 92, 191, 0.07);
+  --color-mode-lifecycle-light: rgba(124, 92, 191, 0.30);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* Page transitions */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Dashed separator — like a perforated edge */
+.dash-separator {
+  border: none;
+  height: 2px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--color-ink-faint) 0,
+    var(--color-ink-faint) 6px,
+    transparent 6px,
+    transparent 12px
+  );
+}
+
+/* Rotated figure label */
+.fig-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Section fade-in animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-section {
+  animation: fadeUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+
+.animate-section:nth-child(2) { animation-delay: 0.06s; }
+.animate-section:nth-child(3) { animation-delay: 0.12s; }
+.animate-section:nth-child(4) { animation-delay: 0.18s; }
+.animate-section:nth-child(5) { animation-delay: 0.24s; }
+.animate-section:nth-child(6) { animation-delay: 0.30s; }
+.animate-section:nth-child(7) { animation-delay: 0.36s; }
+.animate-section:nth-child(8) { animation-delay: 0.42s; }
+.animate-section:nth-child(9) { animation-delay: 0.48s; }
+
+/* Blueprint-style thin border */
+.border-blueprint {
+  border: 1px solid var(--color-blueprint-light);
+}
+
+/* Justified text */
+.text-justify {
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Server/Client indicators */
+.indicator-server::before {
+  content: "■";
+  margin-right: 0.35em;
+}
+.indicator-client::before {
+  content: "●";
+  margin-right: 0.35em;
+}
